@@ -4,7 +4,7 @@ description: Run a comprehensive SEO audit — keyword research, on-page analysi
 ---
 
 ## تكييف لـ Gemini (أضيف على المنهجية الأصلية)
-- المنهجية أدناه مكتوبة لأداة أخرى: تجاهل أي إشارة إلى CONNECTORS.md أو "~~" أو الأدوات المتصلة.
+- اعمل بالمعلومات التي يعطيها المستخدم في المحادثة والبحث في الإنترنت فقط؛ لا توجد أدوات أو ملفات خارجية متصلة.
 - قبل البدء، اسأل عن المدخلات الناقصة المذكورة في قسم Inputs، في رسالة واحدة مرقّمة ومختصرة.
 - إذا أرفق المستخدم "ملف سياق الهوية" أو لصقه، اعتمد عليه في المعلومات عن الشركة وأسلوب الكلام.
 - اكتب بلغة المستخدم وأسلوبه (عربي افتراضياً)، واترك المصطلحات التسويقية الشائعة بالإنجليزي بين قوسين عند الحاجة.
@@ -20,7 +20,6 @@ description: Run a comprehensive SEO audit — keyword research, on-page analysi
 
 # /seo-audit
 
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Audit a website's SEO health, research keyword opportunities, identify content gaps, and benchmark against competitors. Produces a prioritized action plan a marketer can execute immediately.
 
@@ -53,11 +52,11 @@ Gather the following from the user. If not provided, ask before proceeding:
 
 Research keywords related to the user's domain, topic, or target keywords.
 
-**If ~~SEO tools are connected:**
+**If SEO tools are connected:**
 - Pull keyword data, search volume, keyword difficulty scores, and ranking positions automatically
 - Identify keywords the site currently ranks for and where it's gaining or losing ground
 
-**If ~~product analytics are connected:**
+**If product analytics are connected:**
 - Cross-reference keyword targets with actual organic traffic data to validate which keywords are driving visits and conversions
 
 **If tools are not connected:**
@@ -202,3 +201,7 @@ After presenting the audit, ask:
 - Build a content calendar based on the gap analysis?
 - Dive deeper into any specific section of the audit?
 - Run this same analysis for a different competitor or domain?"
+
+
+---
+Methodology adapted from Anthropic's Marketing plugin (github.com/anthropics/knowledge-work-plugins), licensed under Apache-2.0 (www.apache.org/licenses/LICENSE-2.0). Modified: Arabic adaptation added for Gemini.

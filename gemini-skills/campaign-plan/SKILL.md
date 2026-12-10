@@ -4,7 +4,7 @@ description: Generate a full campaign brief with objectives, audience, messaging
 ---
 
 ## تكييف لـ Gemini (أضيف على المنهجية الأصلية)
-- المنهجية أدناه مكتوبة لأداة أخرى: تجاهل أي إشارة إلى CONNECTORS.md أو "~~" أو الأدوات المتصلة.
+- اعمل بالمعلومات التي يعطيها المستخدم في المحادثة والبحث في الإنترنت فقط؛ لا توجد أدوات أو ملفات خارجية متصلة.
 - قبل البدء، اسأل عن المدخلات الناقصة المذكورة في قسم Inputs، في رسالة واحدة مرقّمة ومختصرة.
 - إذا أرفق المستخدم "ملف سياق الهوية" أو لصقه، اعتمد عليه في المعلومات عن الشركة وأسلوب الكلام.
 - اكتب بلغة المستخدم وأسلوبه (عربي افتراضياً)، واترك المصطلحات التسويقية الشائعة بالإنجليزي بين قوسين عند الحاجة.
@@ -20,7 +20,6 @@ description: Generate a full campaign brief with objectives, audience, messaging
 
 # Campaign Plan
 
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Generate a comprehensive marketing campaign brief with objectives, audience, messaging, channel strategy, content calendar, and success metrics.
 
@@ -108,7 +107,7 @@ Define KPIs aligned to the campaign objective:
 - How each metric will be tracked
 - Reporting cadence recommendation
 
-If ~~product analytics is connected, reference any available historical performance benchmarks to inform targets.
+If product analytics is connected, reference any available historical performance benchmarks to inform targets.
 
 ### 8. Budget Allocation (if budget provided)
 - Breakdown by channel or activity
@@ -320,3 +319,7 @@ Present the full campaign brief with clear headings and formatting. After the br
 - Draft specific content pieces from the calendar?
 - Create a competitive analysis to inform the messaging?
 - Adjust the plan for a different budget or timeline?"
+
+
+---
+Methodology adapted from Anthropic's Marketing plugin (github.com/anthropics/knowledge-work-plugins), licensed under Apache-2.0 (www.apache.org/licenses/LICENSE-2.0). Modified: Arabic adaptation added for Gemini.

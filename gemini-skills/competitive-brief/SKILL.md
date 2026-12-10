@@ -4,7 +4,7 @@ description: Research competitors and generate a positioning and messaging compa
 ---
 
 ## تكييف لـ Gemini (أضيف على المنهجية الأصلية)
-- المنهجية أدناه مكتوبة لأداة أخرى: تجاهل أي إشارة إلى CONNECTORS.md أو "~~" أو الأدوات المتصلة.
+- اعمل بالمعلومات التي يعطيها المستخدم في المحادثة والبحث في الإنترنت فقط؛ لا توجد أدوات أو ملفات خارجية متصلة.
 - قبل البدء، اسأل عن المدخلات الناقصة المذكورة في قسم Inputs، في رسالة واحدة مرقّمة ومختصرة.
 - إذا أرفق المستخدم "ملف سياق الهوية" أو لصقه، اعتمد عليه في المعلومات عن الشركة وأسلوب الكلام.
 - اكتب بلغة المستخدم وأسلوبه (عربي افتراضياً)، واترك المصطلحات التسويقية الشائعة بالإنجليزي بين قوسين عند الحاجة.
@@ -20,7 +20,6 @@ description: Research competitors and generate a positioning and messaging compa
 
 # Competitive Brief
 
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Research competitors and generate a structured competitive analysis comparing positioning, messaging, content strategy, and market presence.
 
@@ -343,3 +342,7 @@ After the brief, ask:
 - Draft messaging that exploits the positioning gaps identified?
 - Dive deeper into any specific competitor?
 - Set up a competitive monitoring plan?"
+
+
+---
+Methodology adapted from Anthropic's Marketing plugin (github.com/anthropics/knowledge-work-plugins), licensed under Apache-2.0 (www.apache.org/licenses/LICENSE-2.0). Modified: Arabic adaptation added for Gemini.

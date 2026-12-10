@@ -4,7 +4,7 @@ description: Draft blog posts, social media, email newsletters, landing pages, p
 ---
 
 ## تكييف لـ Gemini (أضيف على المنهجية الأصلية)
-- المنهجية أدناه مكتوبة لأداة أخرى: تجاهل أي إشارة إلى CONNECTORS.md أو "~~" أو الأدوات المتصلة.
+- اعمل بالمعلومات التي يعطيها المستخدم في المحادثة والبحث في الإنترنت فقط؛ لا توجد أدوات أو ملفات خارجية متصلة.
 - قبل البدء، اسأل عن المدخلات الناقصة المذكورة في قسم Inputs، في رسالة واحدة مرقّمة ومختصرة.
 - إذا أرفق المستخدم "ملف سياق الهوية" أو لصقه، اعتمد عليه في المعلومات عن الشركة وأسلوب الكلام.
 - اكتب بلغة المستخدم وأسلوبه (عربي افتراضياً)، واترك المصطلحات التسويقية الشائعة بالإنجليزي بين قوسين عند الحاجة.
@@ -20,7 +20,6 @@ description: Draft blog posts, social media, email newsletters, landing pages, p
 
 # Draft Content
 
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Generate marketing content drafts tailored to a specific content type, audience, and brand voice.
 
@@ -129,3 +128,7 @@ Present the draft with clear formatting. After the draft, include:
 - Suggestions for next steps (e.g., "Review with your team", "Add customer quotes", "Pair with a visual")
 
 Ask: "Would you like me to revise any section, adjust the tone, or create a variation for a different channel?"
+
+
+---
+Methodology adapted from Anthropic's Marketing plugin (github.com/anthropics/knowledge-work-plugins), licensed under Apache-2.0 (www.apache.org/licenses/LICENSE-2.0). Modified: Arabic adaptation added for Gemini.

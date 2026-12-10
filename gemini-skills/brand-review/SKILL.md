@@ -4,7 +4,7 @@ description: Review content against your brand voice, style guide, and messaging
 ---
 
 ## تكييف لـ Gemini (أضيف على المنهجية الأصلية)
-- المنهجية أدناه مكتوبة لأداة أخرى: تجاهل أي إشارة إلى CONNECTORS.md أو "~~" أو الأدوات المتصلة.
+- اعمل بالمعلومات التي يعطيها المستخدم في المحادثة والبحث في الإنترنت فقط؛ لا توجد أدوات أو ملفات خارجية متصلة.
 - قبل البدء، اسأل عن المدخلات الناقصة المذكورة في قسم Inputs، في رسالة واحدة مرقّمة ومختصرة.
 - إذا أرفق المستخدم "ملف سياق الهوية" أو لصقه، اعتمد عليه في المعلومات عن الشركة وأسلوب الكلام.
 - اكتب بلغة المستخدم وأسلوبه (عربي افتراضياً)، واترك المصطلحات التسويقية الشائعة بالإنجليزي بين قوسين عند الحاجة.
@@ -20,7 +20,6 @@ description: Review content against your brand voice, style guide, and messaging
 
 # Brand Review
 
-> If you see unfamiliar placeholders or need to check which tools are connected, see [CONNECTORS.md](../../CONNECTORS.md).
 
 Review marketing content against brand voice, style guidelines, and messaging standards. Flag deviations and provide specific improvement suggestions.
 
@@ -32,7 +31,7 @@ User runs `/brand-review` or asks to review, check, or audit content against bra
 
 1. **Content to review** — accept content in any of these forms:
    - Pasted directly into the conversation
-   - A file path or ~~knowledge base reference (e.g. Notion page, shared doc)
+   - A file path or knowledge base reference (e.g. Notion page, shared doc)
    - A URL to a published page
    - Multiple pieces for batch review
 
@@ -288,3 +287,7 @@ Ask: "Would you like me to:
 - Focus on fixing just the high-severity issues?
 - Review additional content against the same guidelines?
 - Help you document your brand voice for future reviews?"
+
+
+---
+Methodology adapted from Anthropic's Marketing plugin (github.com/anthropics/knowledge-work-plugins), licensed under Apache-2.0 (www.apache.org/licenses/LICENSE-2.0). Modified: Arabic adaptation added for Gemini.

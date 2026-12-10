@@ -12,7 +12,7 @@ TUTOR = ROOT / "tutor"
 OUT = ROOT / "gemini-skills"
 
 ADAPT = """## تكييف لـ Gemini (أضيف على المنهجية الأصلية)
-- المنهجية أدناه مكتوبة لأداة أخرى: تجاهل أي إشارة إلى CONNECTORS.md أو "~~" أو الأدوات المتصلة.
+- اعمل بالمعلومات التي يعطيها المستخدم في المحادثة والبحث في الإنترنت فقط؛ لا توجد أدوات أو ملفات خارجية متصلة.
 - قبل البدء، اسأل عن المدخلات الناقصة المذكورة في قسم Inputs، في رسالة واحدة مرقّمة ومختصرة.
 - إذا أرفق المستخدم "ملف سياق الهوية" أو لصقه، اعتمد عليه في المعلومات عن الشركة وأسلوب الكلام.
 - اكتب بلغة المستخدم وأسلوبه (عربي افتراضياً)، واترك المصطلحات التسويقية الشائعة بالإنجليزي بين قوسين عند الحاجة.
@@ -31,9 +31,14 @@ SPECIFIC = {
     "performance-report": "لا تخترع أرقاماً؛ استخدم أرقام المستخدم فقط. ابدأ بملخص تنفيذي من 3-5 أسطر.",
 }
 EXTRA = {"draft-content": ["content-creation.md"]}
-NOTICE = ("Methodology adapted from Anthropic's Marketing plugin "
-          "(github.com/anthropics/knowledge-work-plugins), Apache-2.0. "
-          "Modified: Arabic adaptation section added for Gemini.\n")
+ATTRIBUTION = ("\n\n---\nMethodology adapted from Anthropic's Marketing plugin "
+               "(github.com/anthropics/knowledge-work-plugins), licensed under Apache-2.0 "
+               "(www.apache.org/licenses/LICENSE-2.0). Modified: Arabic adaptation added for Gemini.\n")
+
+def clean(body):
+    # drop the line pointing at CONNECTORS.md and the "~~tool" placeholders
+    body = re.sub(r"^> If you see unfamiliar placeholders.*\n", "", body, flags=re.M)
+    return body.replace("~~", "")
 
 def split_frontmatter(text):
     m = re.match(r"^---\n(.*?)\n---\n(.*)$", text, re.S)
@@ -46,13 +51,11 @@ def build_marketing():
         d = OUT / name
         d.mkdir(parents=True)
         (d / "SKILL.md").write_text(
-            f"---\nname: {name}\ndescription: {desc}\n---\n\n{ADAPT}\n**خاص بهذه المهارة:** {spec}\n\n---\n\n# المنهجية الأصلية\n{body}",
+            f"---\nname: {name}\ndescription: {desc}\n---\n\n{ADAPT}\n**خاص بهذه المهارة:** {spec}\n\n---\n\n# المنهجية الأصلية\n{clean(body)}{ATTRIBUTION}",
             encoding="utf-8")
         for extra in EXTRA.get(name, []):
             _, ebody = split_frontmatter((SRC / extra).read_text(encoding="utf-8"))
-            (d / extra).write_text(ebody, encoding="utf-8")
-        shutil.copy(SRC / "LICENSE", d / "LICENSE.txt")
-        (d / "NOTICE.txt").write_text(NOTICE, encoding="utf-8")
+            (d / extra).write_text(clean(ebody), encoding="utf-8")
 
 def build_tutor():
     d = OUT / "marketing-tutor"
@@ -65,11 +68,20 @@ def build_tutor():
     for f in (TUTOR / "knowledge").glob("*.md"):
         shutil.copy(f, d / f.name)
 
+def build_starter():
+    """One file with everything, to attach in any free chat (Gemini/Claude/ChatGPT)."""
+    parts = [(TUTOR / "tutor-instructions.md").read_text(encoding="utf-8")]
+    for f in ["milestones.md", "company-context.md", "videos.md"]:
+        parts.append(f"\n\n---\n\n# الملف: {f}\n\n" + (TUTOR / "knowledge" / f).read_text(encoding="utf-8"))
+    (ROOT / "starter").mkdir(exist_ok=True)
+    (ROOT / "starter" / "marketing-tutor.md").write_text("".join(parts), encoding="utf-8")
+
 if __name__ == "__main__":
     if OUT.exists():
         shutil.rmtree(OUT)
     build_marketing()
     build_tutor()
+    build_starter()
     for p in sorted(OUT.rglob("*")):
         if p.is_file():
             print(p.relative_to(ROOT))
