@@ -10,18 +10,20 @@
 
 1. يفتح **صفحة البداية**: https://hamedtareqhamed.github.io/ai-marketing-tutor/
 2. يجاوب 7 أسئلة (بدون حساب). الصفحة تحدد مستواه ومساره وتعطيه **بطاقة البداية**.
-3. حسب مساره:
-   - **Gemini (الافتراضي، مجاني):** يفتح محادثة Gemini جديدة ويلصق رسالة البداية (رابط المدرّب + بطاقته). المدرّب يعلّمه لاحقاً كيف يفتح مهارات التسويق من ريبو [gemini-marketing-skills](https://github.com/hamedtareqhamed/gemini-marketing-skills).
-   - **Claude (لمن عنده Claude مدفوع وكمبيوتر):** ينشئ Claude Project بالتعليمات وملفات المعرفة، ويلصق بطاقته. ويستخدم إضافة التسويق الأصلية وClaude in Chrome.
+3. يفتح **محادثة عادية** (بدون Project) في الأداة اللي حددتها الصفحة، ويلصق "رسالة البداية" (المدرّب كاملاً + بطاقته):
+   - **Gemini (الافتراضي، مجاني):** والمدرّب يعلّمه ينسخ مهارات التسويق من [صفحة المهارات](https://hamedtareqhamed.github.io/ai-marketing-tutor/skills.html).
+   - **Claude (لمن عنده Claude مدفوع وكمبيوتر):** والمدرّب يعلّمه إضافة التسويق الأصلية وClaude in Chrome.
+4. إذا طالت المحادثة: المدرّب يعطيه بطاقة تقدم، ومن صفحة البداية ← "عندك بطاقة تقدم؟" يكمّل في محادثة جديدة.
 
 ## الملفات
 
 | الملف | وش هو |
 |---|---|
 | `docs/index.html` | صفحة البداية (GitHub Pages) |
-| `tutor/tutor-instructions.md` | تعليمات المدرّب (خانة Instructions في Claude Project) |
+| `docs/skills.html` | صفحة نسخ مهارات التسويق لـ Gemini |
+| `tutor/tutor-instructions.md` | تعليمات المدرّب (المصدر — عدّل هنا) |
 | `tutor/knowledge/` | المحطات، والفيديوهات العربية، ووصف الشركة — **عدّل الحقول بين [أقواس] في `company-context.md`** |
-| `gemini/tutor-gemini.md` | المدرّب كاملاً في ملف واحد لـ Gemini (يُبنى تلقائياً) |
+| `tutor/tutor-full.md` | المدرّب كاملاً في ملف واحد، تنسخه صفحة البداية (يُبنى تلقائياً) |
 | `gemini-skills/` | مهارات التسويق السبع لـ Gemini (يُبنى تلقائياً وينشر كريبو `gemini-marketing-skills`) |
 | `source-skills/` | ملفات إضافة التسويق الأصلية من Anthropic (Apache-2.0) |
 | `tools/build_gemini_skills.py` | يعيد بناء ملفات Gemini بعد أي تعديل: `python3 -I tools/build_gemini_skills.py` |

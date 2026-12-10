@@ -4,9 +4,9 @@
 Outputs:
   gemini-skills/<name>/SKILL.md   one self-contained file per marketing skill
                                   (published as the gemini-marketing-skills repo)
-  gemini/tutor-gemini.md          the whole tutor in ONE file (instructions +
-                                  milestones + videos + company context), so a
-                                  learner can give Gemini a single link or paste it.
+  tutor/tutor-full.md             the whole tutor in ONE file (instructions +
+                                  milestones + videos + company context), pasted
+                                  by the learner into a normal Claude or Gemini chat.
 
 Run after editing tutor/ or company-context.md:
     python3 -I tools/build_gemini_skills.py
@@ -17,7 +17,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = ROOT / "source-skills"
 TUTOR = ROOT / "tutor"
 OUT = ROOT / "gemini-skills"
-TUTOR_OUT = ROOT / "gemini" / "tutor-gemini.md"
+TUTOR_OUT = ROOT / "tutor" / "tutor-full.md"
 
 ADAPT = """## تكييف لـ Gemini (أضيف على المنهجية الأصلية)
 - أنت الآن تعمل بهذه المنهجية طوال هذه المحادثة.
@@ -97,7 +97,7 @@ def build_skills():
 
 def build_tutor():
     TUTOR_OUT.parent.mkdir(exist_ok=True)
-    parts = ["# المدرّب — ملف واحد لـ Gemini\n\n"
+    parts = ["# المدرّب — ملف واحد (يُبنى تلقائياً، لا تعدّله يدوياً)\n\n"
              "> هذا الملف يجمع تعليمات المدرّب وملفات معرفته. اعمل به طوال المحادثة.\n"
              "> عند ذكر `milestones.md` أو `videos.md` أو `company-context.md` في التعليمات، المقصود الأقسام الموجودة في هذا الملف.\n"]
     parts.append((TUTOR / "tutor-instructions.md").read_text(encoding="utf-8"))

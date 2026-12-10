@@ -86,7 +86,7 @@ const FILES = {
   milestones: REPO_RAW + "tutor/knowledge/milestones.md",
   videos: REPO_RAW + "tutor/knowledge/videos.md",
   context: REPO_RAW + "tutor/knowledge/company-context.md",
-  gemini: REPO_RAW + "gemini/tutor-gemini.md",
+  full: REPO_RAW + "tutor/tutor-full.md",
 };
 
 const MARKETS = [
@@ -169,7 +169,23 @@ function multi(key, labels){
 }
 
 const app = document.getElementById("app");
+function wrap(t, c){
+  return "أنت مدرّبي طوال هذه المحادثة. التعليمات الكاملة أدناه، التزم بكل قواعدها، ثم اقرأ البطاقة في الآخر وابدأ.\n\n"+t+"\n\n---\n\n"+c;
+}
+let resume = false, resumeCard = "";
+function renderResume(){
+  document.getElementById("bar").style.width = "0%";
+  app.innerHTML = `<h2>كمّل من بطاقة التقدم</h2>
+    <p class="hint">الصق بطاقة التقدم اللي أعطاك إياها المدرّب، بعدين انسخ وافتح محادثة جديدة (في نفس الأداة اللي كنت تستخدمها) والصق.</p>
+    <textarea id="rc" placeholder="بطاقة التقدم&#10;الاسم: …">${esc(resumeCard)}</textarea>
+    <div class="row" style="margin-top:12px"><button class="btn primary" id="copyResume" ${resumeCard.trim()?"":"disabled"}>نسخ رسالة المتابعة</button><span class="copied hidden" id="c-resume">تم النسخ ✓</span></div>
+    <div class="nav"><button class="btn" id="backFromResume">رجوع</button></div>`;
+  on("rc","input",e=>{resumeCard=e.target.value; document.getElementById("copyResume").disabled=!resumeCard.trim();});
+  on("copyResume","click",()=>fetchCopy(FILES.full, t=>wrap(t, resumeCard.trim()), "c-resume"));
+  on("backFromResume","click",()=>{resume=false; render();});
+}
 function render(){
+  if (resume) return renderResume();
   const total = steps.length;
   document.getElementById("bar").style.width = (Math.min(state.step,total)/total*100) + "%";
   if (state.step >= total) return renderResult();
@@ -179,7 +195,7 @@ function render(){
     <div class="nav">
       <button type="button" class="btn" id="back" ${state.step===0?"disabled":""}>السابق</button>
       <button type="button" class="btn primary" id="next">${state.step===total-1?"اعرض مساري":"التالي"}</button>
-    </div>`;
+    </div>${state.step===0?`<p class="hint" style="margin:16px 0 0">بدأت قبل؟ <a href="#" id="toResume">عندك بطاقة تقدم؟ كمّل من هنا</a></p>`:""}`;
   app.querySelectorAll("[data-key]").forEach(b=>b.addEventListener("click",()=>{
     state[b.dataset.key]=Number(b.dataset.i); save(); render();
   }));
@@ -190,6 +206,7 @@ function render(){
     state[k]=arr; save(); render();
   }));
   if (s.bind) s.bind();
+  on("toResume","click",e=>{e.preventDefault(); resume=true; render();});
   document.getElementById("back").onclick=()=>{state.step--;save();render()};
   document.getElementById("next").onclick=()=>{ if(!s.valid()) return; state.step++; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); };
   refreshNav();
@@ -239,49 +256,34 @@ function renderResult(){
     <h2>جاهز يا ${esc(state.name.trim())} 👋</h2>
     <div><span class="pill">المستوى: ${level}</span><span class="pill">المسار: ${track}</span><span class="pill">السوق: ${esc(marketText())}</span></div>`;
 
-  if (track === "Gemini") {
-    body += `
-    <p>بتتعلم على <b>Gemini</b>${geminiPaid ? " (اشتراكك المدفوع يعطيك حدود استخدام أعلى)" : " بالحساب المجاني"}. المدرّب نفسه يشتغل داخل Gemini.</p>
+  const app_ = track === "Gemini"
+    ? {name:"Gemini", url:"https://gemini.google.com", extra: geminiPaid ? "اشتراكك في Gemini يعطيك حدود استخدام أعلى." : "بالحساب المجاني."}
+    : {name:"Claude", url:"https://claude.ai", extra:"وعندك Claude مدفوع، فالمدرّب بيعلّمك مزاياه: إضافة التسويق في تطبيق Claude للكمبيوتر، والبحث، وClaude in Chrome."};
+  body += `
+    <p>المدرّب بيكون في <b>${app_.name}</b> ${app_.extra}</p>
     <ol class="steps">
-      <li>افتح <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> وسجّل دخولك بحساب Google، وافتح <b>محادثة جديدة</b>.</li>
+      <li>افتح <a href="${app_.url}" target="_blank" rel="noopener">${app_.url.replace("https://","")}</a> وسجّل دخولك، وافتح <b>محادثة جديدة</b>.</li>
       <li>اضغط الزر: ينسخ لك <b>المدرّب كاملاً مع بطاقتك</b>. الصقه في المحادثة وأرسله (النص طويل، هذا طبيعي):
         <div class="row"><button class="btn primary" id="copyFull">نسخ رسالة البداية</button><span class="copied hidden" id="c-full">تم النسخ ✓</span></div>
         بطاقتك اللي بتنضاف في آخر الرسالة:
         <pre>${esc(card())}</pre>
       </li>
-      <li>احتفظ بهذه المحادثة: هي محادثة المدرّب. التطبيق سيكون في محادثات أخرى، والمدرّب يعلّمك كيف.</li>
+      <li>هذي المحادثة هي <b>محادثة المدرّب</b>، ارجع لها كل مرة. التطبيق يكون في محادثات ثانية، والمدرّب يعلّمك كيف.</li>
+      <li>إذا طالت المحادثة أو انقطعت، المدرّب يعطيك "بطاقة تقدم". ارجع لهالصفحة واضغط "عندك بطاقة تقدم؟" وكمّل في محادثة جديدة.</li>
     </ol>
-    ${geminiPaid ? "" : `<div class="note">Gemini المجاني فيه بحث في الإنترنت، لكن عدد الرسائل اليومي محدود. إذا وصلت الحد، كمّل ثاني يوم بلصق "بطاقة التقدم" اللي يعطيك إياها المدرّب.</div>`}`;
-  } else {
-    body += `
-    <p>عندك <b>Claude مدفوع</b>، فبتستخدم مزاياه الكاملة: إضافة التسويق في تطبيق Claude للكمبيوتر، والبحث، وClaude in Chrome.</p>
-    <ol class="steps">
-      <li>افتح <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> ← <b>Projects</b> ← <b>Create project</b>، وسمّه "مدرّب التسويق".</li>
-      <li>في خانة <b>Instructions</b> الصق التعليمات:
-        <div class="row"><button class="btn primary" id="copyInstr">نسخ التعليمات</button><span class="copied hidden" id="c-instr">تم النسخ ✓</span></div>
-      </li>
-      <li>أضف ملفات المعرفة الثلاثة، بإحدى طريقتين:
-        <br>أ) <b>Add repository</b> ← اختر <a href="${REPO}" target="_blank" rel="noopener">ai-marketing-tutor</a> ← حدد مجلد <code>tutor/knowledge</code> فقط (يتحدث تلقائياً بزر المزامنة).
-        <br>ب) أو نزّلها وارفعها: <a href="${FILES.milestones}" download>milestones.md</a> · <a href="${FILES.videos}" download>videos.md</a> · <a href="${FILES.context}" download>company-context.md</a>
-      </li>
-      <li>افتح محادثة جديدة داخل الـ Project، والصق بطاقة البداية:
-        <pre id="cardbox">${esc(card())}</pre>
-        <div class="row"><button class="btn primary" data-copy="cardbox">نسخ بطاقة البداية</button><span class="copied hidden" id="c-cardbox">تم النسخ ✓</span></div>
-      </li>
-    </ol>
-    <div class="note ok">إذا ما قدرت تسوي Project، كمّل على مسار Gemini المجاني: <button class="btn" id="toGemini">انقلني لمسار Gemini</button></div>`;
-  }
+    ${track === "Gemini" && !geminiPaid ? `<div class="note">Gemini المجاني فيه بحث في الإنترنت، لكن عدد الرسائل اليومي محدود. إذا وصلت الحد، كمّل ثاني يوم ببطاقة التقدم.</div>` : ""}
+    ${track === "Claude" ? `<div class="note ok">تفضّل Gemini؟ <button class="btn" id="toGemini">انقلني لمسار Gemini</button></div>` : ""}`;
   body += `
     <div class="note">لا تكتب أي بيانات حقيقية لعملاء الشركة أو أسعارها في أي محادثة. استخدم بيانات تجريبية.</div>
-    <div class="nav"><button class="btn" id="restart">ابدأ من جديد</button><button class="btn" id="edit">عدّل إجاباتي</button></div>
+    <div class="nav"><button class="btn" id="restart">ابدأ من جديد</button><button class="btn" id="resumeBtn">عندك بطاقة تقدم؟</button><button class="btn" id="edit">عدّل إجاباتي</button></div>
   </div>`;
   app.innerHTML = body;
 
   app.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
     copy(document.getElementById(b.dataset.copy).textContent, "c-"+b.dataset.copy);
   }));
-  on("copyFull","click",()=>fetchCopy(FILES.gemini, t=>"أنت مدرّبي طوال هذه المحادثة. التعليمات الكاملة أدناه، التزم بكل قواعدها، ثم اقرأ بطاقة البداية في الآخر وابدأ.\n\n"+t+"\n\n---\n\n"+card(), "c-full"));
-  on("copyInstr","click",()=>fetchCopy(FILES.instructions, t=>t, "c-instr"));
+  on("copyFull","click",()=>fetchCopy(FILES.full, t=>wrap(t, card()), "c-full"));
+  on("resumeBtn","click",()=>{resume=true; render();});
   on("toGemini","click",()=>{state.device=0; state.subs=3; save(); render();});
   on("restart","click",()=>{ Object.assign(state,{step:0,name:"",work:"",device:null,tool:null,subs:null,freq:null,tried:[],prompt:"",market:null,marketCustom:""}); save(); render(); });
   on("edit","click",()=>{state.step=0; save(); render();});
