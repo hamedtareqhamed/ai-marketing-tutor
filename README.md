@@ -2,32 +2,46 @@
 
 مدرّب ذكي (بدل دورة مسجّلة) يعلّم موظفي الشركة — غير التقنيين — كيف:
 1. يخلّون Gemini وClaude يبحثون في الإنترنت بمصادر، ويتأكدون منها.
-2. يستخدمون إضافة التسويق في Claude (أو حزمة Gems في Gemini) لتسويق خدمة **باصات نقل موظفي الشركات**.
+2. يستخدمون إضافة التسويق في Claude (أو مهارات التسويق Skills في Gemini، بنفس أسماء الأوامر) لتسويق خدمة **باصات نقل موظفي الشركات**.
 
 المدرّب **ما ينفّذ الشغل أبداً**: يعطي مهام، ويراجع، ويلمّح، ولا ينتقل المتعلم لمحطة قبل ما يرسل **لقطة شاشة** من نتيجته.
+
+> **تنبيه (ديسمبر 2026):** Google ألغت Gemini Gems واستبدلتها بـ **Skills** (الحسابات الشخصية: الـ Gems للقراءة فقط من 17 نوفمبر، وتُحذف 17 ديسمبر 2026). ومشاركة الـ Skills بين الحسابات **غير متاحة بعد**، فكل موظف يرفع المهارات لحسابه.
 
 ## الملفات
 
 | الملف | وش هو | وين يروح |
 |---|---|---|
-| `tutor/tutor-instructions.md` | عقل المدرّب: القواعد، أسئلة التعارف، التحقق، التلميحات | خانة **Instructions** في Claude Project أو Gemini Gem |
-| `tutor/knowledge/milestones.md` | المحطات السبع (M0–M6) ومهامها ودليل كل مهمة | ملف معرفة في نفس الـ Project/Gem |
-| `tutor/knowledge/videos.md` | 16 فيديو عربي مساعد مربوطة بالمحطات (روابط متحقق منها ديسمبر 2026) | ملف معرفة في نفس الـ Project/Gem |
+| `tutor/tutor-instructions.md` | عقل المدرّب: القواعد، أسئلة التعارف، التحقق، التلميحات | خانة **Instructions** في Claude Project |
+| `tutor/knowledge/milestones.md` | المحطات السبع (M0–M6) ومهامها ودليل كل مهمة | ملف معرفة في الـ Project |
+| `tutor/knowledge/videos.md` | 14 فيديو عربي مساعد مربوطة بالمحطات | ملف معرفة في الـ Project |
 | `tutor/knowledge/company-context.md` | وصف الشركة وأسواق التدريب | ملف معرفة — **عدّل الحقول بين [أقواس] أولاً** |
-| `gems-pack/gems-instructions.md` | طريقة بناء الـ 7 Gems التسويقية | للمسؤول |
-| `gems-pack/ready/` | 7 ملفات جاهزة للنسخ واللصق: اسم كل Gem + تعليماته كاملة + ملفات معرفته | للمسؤول وقت إنشاء الـ Gems |
-| `gems-pack/source-skills/` | ملفات إضافة التسويق الأصلية (Apache-2.0) | ملفات معرفة للـ Gems |
+| `gemini-skills/` | **8 مجلدات جاهزة للرفع في Gemini**: 7 مهارات تسويق + `marketing-tutor` (المدرّب) | Gemini ← Customize ← Skills |
+| `source-skills/` | ملفات إضافة التسويق الأصلية من Anthropic (Apache-2.0) | مصدر لبناء `gemini-skills/` |
+| `tools/build_gemini_skills.py` | يعيد بناء `gemini-skills/` بعد أي تعديل على `tutor/` | للمسؤول |
 
-## التشغيل (مرة واحدة)
+## التشغيل
 
+### 1. التجهيز (المسؤول، مرة واحدة)
 1. عدّل `tutor/knowledge/company-context.md`.
-2. ابنِ الـ 7 Gems حسب `gems-pack/gems-instructions.md`، وضع روابطها في آخر `milestones.md`.
-3. أنشئ المدرّب:
-   - **نسخة Claude:** Claude ← Projects ← New project ← الصق التعليمات ← ارفع ملفات `knowledge/` الثلاثة. وزّعه على الفريق إذا عندكم Claude Team، أو خلّ كل موظف ينشئه عنده.
-   - **نسخة Gemini:** Gems ← New Gem ← نفس التعليمات ونفس الملفات ← شاركه برابط.
-4. أعط الموظف رابط المدرّب المناسب لاشتراكه، وقل له يكتب: "ابدأ".
+2. أعد بناء مجلدات Gemini: `python3 -I tools/build_gemini_skills.py`
+3. ضع مجلد `gemini-skills/` في مكان يوصله الموظفين (مثل مجلد Google Drive مشترك).
 
-> لا تضع أي معلومة سرية في التعليمات أو الملفات: من يستلم Project أو Gem مشترك قد يرى محتواه.
+### 2. المدرّب في Claude (موصى به لكل الموظفين — يشتغل حتى في Claude المجاني، بحد 5 Projects)
+Claude ← Projects ← Create project ← الصق محتوى `tutor-instructions.md` في Instructions ← ارفع ملفات `tutor/knowledge/` الثلاثة.
+إذا عندكم Claude Team شاركه مع الفريق؛ وإلا كل موظف ينشئه عنده بنفس الملفات.
+
+### 3. المدرّب في Gemini (بديل لمن يفضّل Gemini)
+gemini.google.com ← Customize ← Skills ← **Upload files and folders** ← اختر مجلد `gemini-skills/marketing-tutor`.
+يبدأه الموظف بكتابة `/marketing-tutor ابدأ` (أو `@` حسب ما يظهر له).
+
+### 4. مهارات التسويق في Gemini (لمسار Gemini — الموظف يسويها بنفسه في المحطة M3)
+نفس الطريقة: ارفع كل مجلد من مجلدات `gemini-skills/` السبعة لوحده (`competitive-brief`، `campaign-plan`، `draft-content`، `brand-review`، `email-sequence`، `seo-audit`، `performance-report`).
+- الرفع متاح من **متصفح الكمبيوتر أو تطبيق Mac** فقط.
+- اسم المجلد لازم يطابق اسم المهارة (جاهز كذا، لا تغيّره).
+- المهارات حالياً لا تعمل مع Deep Research وCanvas؛ المدرّب يعرف هذا ويوجّه الموظف.
+
+> لا تضع أي معلومة سرية في التعليمات أو الملفات: من يستلم Project أو مهارة قد يرى محتواها.
 
 ## المحطات باختصار
 

@@ -12,9 +12,7 @@
 | الرمز | الموضوع | الفيديو | القناة | الرابط | المدة تقريباً | يُستخدم في |
 |---|---|---|---|---|---|---|
 | V1 | Deep Research | Gemini Deep Research شرح بالعربي \| اعمل تقرير بحث بالمصادر | Dr Tech | https://www.youtube.com/watch?v=GUCAm4VXkF8 | 3 د | M1.3 |
-| V2 | Deep Research (ضمن شرح عام لـ Gemini) | Gemini من الصفر: Deep Research وCanvas وSkills وGemini Live | خطوة أكاديمي | https://www.youtube.com/watch?v=7TwyckOY9O0 | 11 د (المقطع المهم 2:48–3:56) | M1.3 |
-| V3 | Gems: إنشاء ومشاركة مع ملفات معرفة | كيف تنشئ مساعد ذكاء اصطناعي مخصص مجانًا في Gemini Gems | علي الهلال | https://www.youtube.com/watch?v=RXbt4LgqLpg | 7 د | M3 (مسار Gems) + المسؤول |
-| V4 | Gems: نظرة سريعة | جيمز Gemini Gems: اصنع مساعدك الشخصي في دقائق | خبايا الذكاء الاصطناعي | https://www.youtube.com/watch?v=GagYjJSZQd8 | 2 د | M3 (مسار Gems) |
+| V2 | Deep Research (ضمن شرح عام لـ Gemini) | Gemini من الصفر: Deep Research وCanvas وSkills وGemini Live | خطوة أكاديمي | https://www.youtube.com/watch?v=7TwyckOY9O0 | 11 د (Deep Research من 2:48 إلى 3:56، وفيه جزء عن Skills) | M1.3 + M3.1 (مسار Gemini) |
 | V5 | بحث Claude في الإنترنت والتحقق | خلّ Claude يبحث في الإنترنت: البحث في الويب والتحقق من المصادر | AIVORA | https://www.youtube.com/watch?v=IZPfgExD0b0 | 4 د | M2.1 |
 | V6 | أساسيات Claude للمبتدئين | شرح Claude من الصفر \| الدليل الكامل للمبتدئين بالعربي 2026 | عادل صالح | https://www.youtube.com/watch?v=soqKhI_ULUA | 5 د | M0.2 |
 | V7 | Claude in Chrome (مفصّل) | Claude بقى بيتصفح معاك وينفذ المهام \| شرح كامل لـ Claude in Chrome | افهم AI | https://www.youtube.com/watch?v=o3o-g1o1Y_8 | 10 د | M2.3 |
@@ -28,4 +26,6 @@
 | V15 | لقطة الشاشة في ويندوز | لقطة الشاشة في ويندوز: أداة Snipping Tool من الألف للياء | شروحات أونلاين | https://www.youtube.com/watch?v=JKAwRdsUPro | غير معروفة | M0 (أول لقطة) |
 | V16 | لقطة الشاشة في ماك | MacBook Neo – كيفية التقاط لقطة شاشة | HardReset_Arabic | https://www.youtube.com/watch?v=N0Yv8L9JR5o | 3 د | M0 (أول لقطة) |
 
-**لا يوجد فيديو في القائمة لـ:** لقطة الشاشة في الجوال (اشرحها نصياً: آيفون = زر الجانب + رفع الصوت؛ أندرويد = زر التشغيل + خفض الصوت غالباً).
+**حُذف V3 وV4** لأنهما يشرحان Gems التي ألغتها Google واستبدلتها بـ Skills.
+
+**لا يوجد فيديو في القائمة لـ:** رفع المهارات (Skills) خطوة بخطوة — اشرحه نصياً من لقطة شاشة المتعلم. ولقطة الشاشة في الجوال (اشرحها نصياً: آيفون = زر الجانب + رفع الصوت؛ أندرويد = زر التشغيل + خفض الصوت غالباً).
