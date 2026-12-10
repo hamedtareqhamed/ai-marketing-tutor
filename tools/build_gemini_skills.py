@@ -56,14 +56,10 @@ SKILLS_README = """# مهارات التسويق لـ Gemini
 | `performance-report` | تقرير أداء من أرقامك |
 
 ## الاستخدام في Gemini (مجاني)
-افتح محادثة جديدة في gemini.google.com والصق:
-
-```
-اقرأ هذا الملف واعمل بالمنهجية التي فيه طوال هذه المحادثة:
-https://raw.githubusercontent.com/hamedtareqhamed/gemini-marketing-skills/main/<اسم-المهارة>/SKILL.md
-```
-
-إذا قال إنه ما يقدر يفتح الرابط: افتح الرابط بنفسك، انسخ كل النص، والصقه في المحادثة.
+Gemini لا يقرأ روابط GitHub، فالأسهل:
+1. افتح صفحة المهارات: https://hamedtareqhamed.github.io/ai-marketing-tutor/skills.html
+2. اضغط زر المهارة (ينسخها).
+3. افتح محادثة Gemini جديدة، الصق، وأرسل.
 
 المصدر الأصلي: https://github.com/anthropics/knowledge-work-plugins (Apache-2.0). انظر LICENSE وNOTICE.
 """

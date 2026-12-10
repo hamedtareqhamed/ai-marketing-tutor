@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مهارات التسويق</title>
+<meta name="description" content="انسخ مهارة التسويق والصقها في محادثة Gemini جديدة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f1; --surface:#ffffff; --ink:#1d1d1b; --muted:#5f5d57; --line:#e3e0d8;
+  --accent:#0f6e5a; --accent-ink:#ffffff; --accent-soft:#e3f1ec; --warn:#8a5a00; --warn-soft:#fbf0d9;
+  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141413; --surface:#1e1e1c; --ink:#f0eee8; --muted:#a8a59d; --line:#33322f;
+    --accent:#4cc3a3; --accent-ink:#0b1f1a; --accent-soft:#183a31; --warn:#f0c46a; --warn-soft:#3a2f17;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141413; --surface:#1e1e1c; --ink:#f0eee8; --muted:#a8a59d; --line:#33322f;
+  --accent:#4cc3a3; --accent-ink:#0b1f1a; --accent-soft:#183a31; --warn:#f0c46a; --warn-soft:#3a2f17;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7;font-size:17px}
+.wrap{max-width:680px;margin:0 auto;padding:28px 16px 64px}
+header h1{font-size:1.55rem;margin:0 0 4px;font-weight:700}
+header p{margin:0;color:var(--muted)}
+.progress{height:6px;background:var(--line);border-radius:99px;margin:22px 0 18px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.step-label{font-size:.85rem;color:var(--muted);margin-bottom:6px}
+h2{font-size:1.2rem;margin:0 0 6px;font-weight:600}
+.hint{color:var(--muted);font-size:.93rem;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:10px;align-items:center;text-align:start;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:.85rem;font-weight:600}
+.opt[aria-pressed="true"] .n{background:var(--accent);color:var(--accent-ink)}
+label.field{display:block;font-weight:500;margin:12px 0 6px}
+input[type=text],textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:inherit}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical}
+.sub{font-weight:600;margin:16px 0 8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.btn{padding:11px 20px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{background:var(--warn-soft);color:var(--ink);border-inline-start:4px solid var(--warn);padding:12px 14px;border-radius:10px;margin:14px 0;font-size:.95rem}
+.note.ok{background:var(--accent-soft);border-color:var(--accent)}
+.result h2{margin-top:0}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--accent-soft);color:var(--ink);font-weight:600;font-size:.9rem;margin:0 0 6px 6px}
+ol.steps{padding-inline-start:22px;margin:10px 0}
+ol.steps li{margin:0 0 12px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:inherit;font-size:.92rem;margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.copied{color:var(--accent);font-weight:600;font-size:.9rem;align-self:center}
+a{color:var(--accent)}
+.hidden{display:none}
+footer{color:var(--muted);font-size:.85rem;margin-top:28px;text-align:center}
+</style>
+<style>
+.skill{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.skill:last-child{border-bottom:0}
+.skill h3{margin:0;font-size:1.05rem}
+.skill code{color:var(--muted);font-size:.85rem}
+.skill p{margin:2px 0 0;color:var(--muted);font-size:.92rem}
+.skill .act{flex:none;display:flex;flex-direction:column;align-items:center;gap:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>مهارات التسويق لـ Gemini</h1>
+    <p>اضغط زر المهارة، افتح <a href="https://gemini.google.com" target="_blank" rel="noopener">محادثة Gemini جديدة</a>، الصق وأرسل.</p>
+  </header>
+  <div class="note">كل مهارة في <b>محادثة جديدة لوحدها</b>، وليست في محادثة المدرّب. وإذا عندك "ملف سياق الهوية"، الصقه بعدها.</div>
+  <main class="card" id="list"></main>
+  <footer>مبنية على إضافة التسويق من Anthropic (Apache-2.0) · <a href="https://github.com/hamedtareqhamed/gemini-marketing-skills">المصدر</a> · <a href="./">صفحة البداية</a></footer>
+</div>
+<script>
+const RAW = "https://raw.githubusercontent.com/hamedtareqhamed/gemini-marketing-skills/main/";
+const SKILLS = [
+  ["competitive-brief","تحليل المنافسين","مقارنة رسائل المنافسين والفرص والتهديدات"],
+  ["campaign-plan","خطة حملة","أهداف، جمهور، قنوات، وتقويم محتوى أسبوعي"],
+  ["draft-content","كتابة محتوى","LinkedIn، إيميل، واتساب، صفحات، أسئلة شائعة"],
+  ["brand-review","مراجعة الهوية","يراجع نصك على هوية الشركة ويقترح تصحيحات"],
+  ["email-sequence","سلسلة إيميلات","سلسلة متابعة لمدراء الموارد البشرية"],
+  ["seo-audit","تدقيق SEO","كلمات مفتاحية وتحسينات سريعة واستراتيجية"],
+  ["performance-report","تقرير أداء","ملخص تنفيذي وتحليل من أرقامك"],
+];
+const list = document.getElementById("list");
+list.innerHTML = SKILLS.map(([id,t,d])=>`<div class="skill"><div><h3>${t} <code>${id}</code></h3><p>${d}</p></div>
+  <div class="act"><button class="btn primary" data-id="${id}">نسخ المهارة</button><span class="copied hidden" id="c-${id}">تم النسخ ✓</span></div></div>`).join("");
+list.querySelectorAll("[data-id]").forEach(b=>b.addEventListener("click",async()=>{
+  const id=b.dataset.id, f=document.getElementById("c-"+id);
+  try {
+    const r=await fetch(RAW+id+"/SKILL.md",{cache:"no-store"}); if(!r.ok) throw 0;
+    const text="اعمل بالمنهجية التالية طوال هذه المحادثة. ابدأ بسؤالي عن المدخلات الناقصة.\n\n"+await r.text();
+    try { await navigator.clipboard.writeText(text); }
+    catch(e) { const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select(); try{document.execCommand("copy")}catch(e2){} ta.remove(); }
+    f.textContent="تم النسخ ✓";
+  } catch(e) { f.textContent="تعذر النسخ، حاول مرة ثانية"; }
+  f.classList.remove("hidden"); setTimeout(()=>f.classList.add("hidden"),2500);
+}));
+</script>
+</body>
+</html>

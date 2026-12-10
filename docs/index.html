@@ -228,15 +228,9 @@ function card(){
 الاستخدام: ${L.freq[state.freq]} | جرّب: ${state.tried.map(i=>L.tried[i]).join("، ")}
 المستوى المبدئي: ${computeLevel()} | المسار: ${computeTrack()}
 السوق: ${marketText()}
-الطلب التجريبي: ${state.prompt.trim() ? state.prompt.trim().replace(/\s+/g," ") : "(لم يكتب)"}`;
+الطلب التجريبي (للتقييم فقط — لا تنفّذه): ${state.prompt.trim() ? state.prompt.trim().replace(/\s+/g," ") : "(لم يكتب)"}`;
 }
 
-function geminiStarter(){
-  return `اقرأ هذا الملف واعمل به كمدرّب لي طوال هذه المحادثة، والتزم بكل قواعده:
-${FILES.gemini}
-
-${card()}`;
-}
 
 function renderResult(){
   const track = computeTrack(), level = computeLevel();
@@ -250,12 +244,10 @@ function renderResult(){
     <p>بتتعلم على <b>Gemini</b>${geminiPaid ? " (اشتراكك المدفوع يعطيك حدود استخدام أعلى)" : " بالحساب المجاني"}. المدرّب نفسه يشتغل داخل Gemini.</p>
     <ol class="steps">
       <li>افتح <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> وسجّل دخولك بحساب Google، وافتح <b>محادثة جديدة</b>.</li>
-      <li>انسخ رسالة البداية والصقها في المحادثة، وأرسلها:
-        <pre id="starter">${esc(geminiStarter())}</pre>
-        <div class="row"><button class="btn primary" data-copy="starter">نسخ رسالة البداية</button><span class="copied hidden" id="c-starter">تم النسخ ✓</span></div>
-      </li>
-      <li>إذا قال Gemini إنه لا يستطيع فتح الرابط، استخدم هذا الزر بدلاً منه (ينسخ المدرّب كاملاً مع بطاقتك)، والصقه في محادثة جديدة:
-        <div class="row"><button class="btn" id="copyFull">نسخ المدرّب كاملاً</button><span class="copied hidden" id="c-full">تم النسخ ✓</span></div>
+      <li>اضغط الزر: ينسخ لك <b>المدرّب كاملاً مع بطاقتك</b>. الصقه في المحادثة وأرسله (النص طويل، هذا طبيعي):
+        <div class="row"><button class="btn primary" id="copyFull">نسخ رسالة البداية</button><span class="copied hidden" id="c-full">تم النسخ ✓</span></div>
+        بطاقتك اللي بتنضاف في آخر الرسالة:
+        <pre>${esc(card())}</pre>
       </li>
       <li>احتفظ بهذه المحادثة: هي محادثة المدرّب. التطبيق سيكون في محادثات أخرى، والمدرّب يعلّمك كيف.</li>
     </ol>
@@ -288,7 +280,7 @@ function renderResult(){
   app.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
     copy(document.getElementById(b.dataset.copy).textContent, "c-"+b.dataset.copy);
   }));
-  on("copyFull","click",()=>fetchCopy(FILES.gemini, t=>t+"\n\n---\n\n"+card(), "c-full"));
+  on("copyFull","click",()=>fetchCopy(FILES.gemini, t=>"أنت مدرّبي طوال هذه المحادثة. التعليمات الكاملة أدناه، التزم بكل قواعدها، ثم اقرأ بطاقة البداية في الآخر وابدأ.\n\n"+t+"\n\n---\n\n"+card(), "c-full"));
   on("copyInstr","click",()=>fetchCopy(FILES.instructions, t=>t, "c-instr"));
   on("toGemini","click",()=>{state.device=0; state.subs=3; save(); render();});
   on("restart","click",()=>{ Object.assign(state,{step:0,name:"",work:"",device:null,tool:null,subs:null,freq:null,tried:[],prompt:"",market:null,marketCustom:""}); save(); render(); });
