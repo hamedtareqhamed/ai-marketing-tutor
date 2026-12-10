@@ -4,22 +4,22 @@ description: Generate a full campaign brief with objectives, audience, messaging
 ---
 
 ## تكييف لـ Gemini (أضيف على المنهجية الأصلية)
-- اعمل بالمعلومات التي يعطيها المستخدم في المحادثة والبحث في الإنترنت فقط؛ لا توجد أدوات أو ملفات خارجية متصلة.
+- أنت الآن تعمل بهذه المنهجية طوال هذه المحادثة.
+- المنهجية أدناه مكتوبة أصلاً لأداة أخرى، فالإشارات فيها إلى CONNECTORS.md أو "~~" أو الأدوات المتصلة لا تنطبق هنا.
 - قبل البدء، اسأل عن المدخلات الناقصة المذكورة في قسم Inputs، في رسالة واحدة مرقّمة ومختصرة.
 - إذا أرفق المستخدم "ملف سياق الهوية" أو لصقه، اعتمد عليه في المعلومات عن الشركة وأسلوب الكلام.
 - اكتب بلغة المستخدم وأسلوبه (عربي افتراضياً)، واترك المصطلحات التسويقية الشائعة بالإنجليزي بين قوسين عند الحاجة.
-- السوق: المملكة العربية السعودية ما لم يحدد المستخدم غير ذلك. المنهجية تذكر مصادر أمريكية لشركات البرمجيات (مثل G2 وTechCrunch)؛ استبدلها بمصادر تناسب السوق السعودي (مواقع الشركات، LinkedIn، الأخبار المحلية، خرائط Google وتقييماتها). القنوات الشائعة للشركات هناك: LinkedIn، الإيميل، واتساب، X.
-- أي معلومة عن منافسين أو أسعار أو أرقام: ابحث في الإنترنت واذكر المصدر بجانبها. إذا لم تستطع البحث أو لم تجد مصدراً، قل ذلك صراحة ولا تخمّن، واقترح على المستخدم أن يبحث في محادثة Gemini عادية ثم يلصق النتائج هنا.
+- السوق: المملكة العربية السعودية ما لم يحدد المستخدم غير ذلك. بدل المصادر الأمريكية المذكورة في المنهجية (مثل G2 وTechCrunch) استخدم مصادر تناسب السوق السعودي (مواقع الشركات، LinkedIn، الأخبار المحلية، خرائط Google وتقييماتها). القنوات الشائعة للشركات هناك: LinkedIn، الإيميل، واتساب، X.
+- أي معلومة عن منافسين أو أسعار أو أرقام: ابحث في الإنترنت واذكر المصدر بجانبها. إذا لم تجد مصدراً، قل ذلك صراحة ولا تخمّن.
 - لا تطلب ولا تقبل بيانات عملاء حقيقية؛ إذا ظهرت، نبّه المستخدم لاستبدالها ببيانات تجريبية.
 
 **خاص بهذه المهارة:** أخرج دائماً جدول "تقويم المحتوى" الأسبوعي. في البيع للشركات (B2B) حدد صاحب القرار بوضوح (مثل مدير الموارد البشرية) ومراحل قراره.
 
 ---
 
-# المنهجية الأصلية
+# المنهجية
 
 # Campaign Plan
-
 
 Generate a comprehensive marketing campaign brief with objectives, audience, messaging, channel strategy, content calendar, and success metrics.
 
@@ -107,7 +107,7 @@ Define KPIs aligned to the campaign objective:
 - How each metric will be tracked
 - Reporting cadence recommendation
 
-If product analytics is connected, reference any available historical performance benchmarks to inform targets.
+If ~~product analytics is connected, reference any available historical performance benchmarks to inform targets.
 
 ### 8. Budget Allocation (if budget provided)
 - Breakdown by channel or activity
@@ -319,7 +319,3 @@ Present the full campaign brief with clear headings and formatting. After the br
 - Draft specific content pieces from the calendar?
 - Create a competitive analysis to inform the messaging?
 - Adjust the plan for a different budget or timeline?"
-
-
----
-Methodology adapted from Anthropic's Marketing plugin (github.com/anthropics/knowledge-work-plugins), licensed under Apache-2.0 (www.apache.org/licenses/LICENSE-2.0). Modified: Arabic adaptation added for Gemini.

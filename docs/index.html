@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بداية برنامج التسويق</title>
+<meta name="description" content="صفحة مجانية تحدد مستواك ومسارك في برنامج التسويق بالذكاء الاصطناعي وتجهز لك المدرّب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f5f1; --surface:#ffffff; --ink:#1d1d1b; --muted:#5f5d57; --line:#e3e0d8;
+  --accent:#0f6e5a; --accent-ink:#ffffff; --accent-soft:#e3f1ec; --warn:#8a5a00; --warn-soft:#fbf0d9;
+  --radius:14px; --shadow:0 1px 2px rgba(0,0,0,.04),0 6px 24px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#141413; --surface:#1e1e1c; --ink:#f0eee8; --muted:#a8a59d; --line:#33322f;
+    --accent:#4cc3a3; --accent-ink:#0b1f1a; --accent-soft:#183a31; --warn:#f0c46a; --warn-soft:#3a2f17;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#141413; --surface:#1e1e1c; --ink:#f0eee8; --muted:#a8a59d; --line:#33322f;
+  --accent:#4cc3a3; --accent-ink:#0b1f1a; --accent-soft:#183a31; --warn:#f0c46a; --warn-soft:#3a2f17;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;line-height:1.7;font-size:17px}
+.wrap{max-width:680px;margin:0 auto;padding:28px 16px 64px}
+header h1{font-size:1.55rem;margin:0 0 4px;font-weight:700}
+header p{margin:0;color:var(--muted)}
+.progress{height:6px;background:var(--line);border-radius:99px;margin:22px 0 18px;overflow:hidden}
+.progress span{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow)}
+.step-label{font-size:.85rem;color:var(--muted);margin-bottom:6px}
+h2{font-size:1.2rem;margin:0 0 6px;font-weight:600}
+.hint{color:var(--muted);font-size:.93rem;margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:10px;align-items:center;text-align:start;width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+.opt .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--line);font-size:.85rem;font-weight:600}
+.opt[aria-pressed="true"] .n{background:var(--accent);color:var(--accent-ink)}
+label.field{display:block;font-weight:500;margin:12px 0 6px}
+input[type=text],textarea{width:100%;padding:12px 14px;border:1.5px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:inherit}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--accent)}
+textarea{min-height:110px;resize:vertical}
+.sub{font-weight:600;margin:16px 0 8px}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:20px}
+.btn{padding:11px 20px;border-radius:12px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.note{background:var(--warn-soft);color:var(--ink);border-inline-start:4px solid var(--warn);padding:12px 14px;border-radius:10px;margin:14px 0;font-size:.95rem}
+.note.ok{background:var(--accent-soft);border-color:var(--accent)}
+.result h2{margin-top:0}
+.pill{display:inline-block;padding:3px 12px;border-radius:99px;background:var(--accent-soft);color:var(--ink);font-weight:600;font-size:.9rem;margin:0 0 6px 6px}
+ol.steps{padding-inline-start:22px;margin:10px 0}
+ol.steps li{margin:0 0 12px}
+pre{white-space:pre-wrap;word-break:break-word;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px;font-family:inherit;font-size:.92rem;margin:8px 0}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.copied{color:var(--accent);font-weight:600;font-size:.9rem;align-self:center}
+a{color:var(--accent)}
+.hidden{display:none}
+footer{color:var(--muted);font-size:.85rem;margin-top:28px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>برنامج التسويق بالذكاء الاصطناعي</h1>
+    <p>سبعة أسئلة قصيرة، مجانية وبدون حساب. بعدها نجهّز لك المدرّب المناسب.</p>
+  </header>
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+  <main id="app" class="card" aria-live="polite"></main>
+  <footer>لا تُرسل إجاباتك لأي جهة؛ تبقى في متصفحك فقط.</footer>
+</div>
+
+<script>
+const REPO_RAW = "https://raw.githubusercontent.com/hamedtareqhamed/ai-marketing-tutor/main/";
+const REPO = "https://github.com/hamedtareqhamed/ai-marketing-tutor";
+const FILES = {
+  instructions: REPO_RAW + "tutor/tutor-instructions.md",
+  milestones: REPO_RAW + "tutor/knowledge/milestones.md",
+  videos: REPO_RAW + "tutor/knowledge/videos.md",
+  context: REPO_RAW + "tutor/knowledge/company-context.md",
+  gemini: REPO_RAW + "gemini/tutor-gemini.md",
+};
+
+const MARKETS = [
+  "المصانع والشركات في المدن الصناعية",
+  "الشركات التي لديها موظفات",
+  "المستشفيات والجامعات والشركات بنظام الورديات",
+];
+
+const state = {
+  step: 0, name: "", work: "", device: null, tool: null, subs: null,
+  freq: null, tried: [], prompt: "", market: null, marketCustom: ""
+};
+try { Object.assign(state, JSON.parse(localStorage.getItem("onboard") || "{}")); } catch (e) {}
+function save(){ try { localStorage.setItem("onboard", JSON.stringify(state)); } catch (e) {} }
+
+const steps = [
+  {
+    title: "عرّفنا بنفسك",
+    render: () => `
+      <label class="field" for="name">ما اسمك؟</label>
+      <input type="text" id="name" value="${esc(state.name)}" autocomplete="given-name">
+      <label class="field" for="work">ماذا تعمل في الشركة؟ صف عملك اليومي بكلماتك</label>
+      <textarea id="work" placeholder="مثلاً: أتابع عقود الشركات، أرد على العملاء، أجهز التقارير...">${esc(state.work)}</textarea>`,
+    bind: () => {
+      on("name","input",e=>{state.name=e.target.value;refreshNav()});
+      on("work","input",e=>{state.work=e.target.value;refreshNav()});
+    },
+    valid: () => state.name.trim() && state.work.trim(),
+  },
+  {
+    title: "على أي جهاز ستتعلم؟",
+    render: () => options("device", ["كمبيوتر","جوال","الاثنين"]),
+    valid: () => state.device !== null,
+  },
+  {
+    title: "أي أداة ذكاء اصطناعي تستخدم أكثر؟",
+    render: () => options("tool", ["ChatGPT","Gemini","Claude","غيرها","لا أستخدم شيئاً"]),
+    valid: () => state.tool !== null,
+  },
+  {
+    title: "ما الاشتراكات التي عندك؟",
+    hint: "الاشتراك المدفوع غير مطلوب. البرنامج يشتغل بالمجاني.",
+    render: () => options("subs", ["Claude مدفوع (Pro أو Max أو Team)","Gemini مدفوع (Google AI Pro)","الاثنين","مجاني فقط","لا أعرف"]) +
+      (state.subs === 4 ? `<div class="note">طريقة التحقق: في <b>Claude</b> افتح الإعدادات ← الاشتراك (Billing). في <b>Gemini</b> اضغط صورة حسابك وشوف نوع الخطة. بعدها ارجع واختر الجواب الصحيح.</div>` : ""),
+    valid: () => state.subs !== null && state.subs !== 4,
+  },
+  {
+    title: "كم مرة تستخدم الذكاء الاصطناعي، وماذا جرّبت؟",
+    render: () => `<div class="sub">كم مرة؟</div>` + options("freq", ["أبداً","قليلاً","أسبوعياً","يومياً"]) +
+      `<div class="sub">ماذا جرّبت؟ (اختر كل ما ينطبق)</div>` +
+      multi("tried", ["سؤال عادي","كتابة نص","رفع ملف أو صورة","البحث في الإنترنت","Project أو Gem أو Skill","لا شيء"]),
+    valid: () => state.freq !== null && state.tried.length > 0,
+  },
+  {
+    title: "تجربة صغيرة (اختيارية)",
+    hint: "ليست اختباراً. لو أردت من الذكاء الاصطناعي منشوراً عن خدمة الباصات للشركات، ماذا ستكتب له؟ اكتب الطلب فقط بأي طريقة، أو اتركها فارغة.",
+    render: () => `<textarea id="prompt" placeholder="اكتب طلبك هنا...">${esc(state.prompt)}</textarea>`,
+    bind: () => on("prompt","input",e=>{state.prompt=e.target.value}),
+    valid: () => true,
+  },
+  {
+    title: "أي سوق تريد أن تتدرب عليه؟",
+    hint: "كل تمارين البرنامج ستكون على هذا السوق.",
+    render: () => options("market", [...MARKETS, "سوق أحدده أنا"]) +
+      (state.market === 3 ? `<label class="field" for="mc">ما السوق؟</label><input type="text" id="mc" value="${esc(state.marketCustom)}" placeholder="مثلاً: تطبيقات التوصيل، أو مدينة معينة">` : ""),
+    bind: () => on("mc","input",e=>{state.marketCustom=e.target.value;refreshNav()}),
+    valid: () => state.market !== null && (state.market !== 3 || state.marketCustom.trim()),
+  },
+];
+
+function esc(s){return String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function on(id,ev,fn){const el=document.getElementById(id); if(el) el.addEventListener(ev,fn)}
+function options(key, labels){
+  return `<div class="opts" role="group">` + labels.map((l,i)=>
+    `<button type="button" class="opt" data-key="${key}" data-i="${i}" aria-pressed="${state[key]===i}"><span class="n">${i+1}</span><span>${l}</span></button>`).join("") + `</div>`;
+}
+function multi(key, labels){
+  return `<div class="opts" role="group">` + labels.map((l,i)=>
+    `<button type="button" class="opt" data-multi="${key}" data-i="${i}" aria-pressed="${state[key].includes(i)}"><span class="n">${i+1}</span><span>${l}</span></button>`).join("") + `</div>`;
+}
+
+const app = document.getElementById("app");
+function render(){
+  const total = steps.length;
+  document.getElementById("bar").style.width = (Math.min(state.step,total)/total*100) + "%";
+  if (state.step >= total) return renderResult();
+  const s = steps[state.step];
+  app.innerHTML = `<div class="step-label">سؤال ${state.step+1} من ${total}</div>
+    <h2>${s.title}</h2>${s.hint?`<p class="hint">${s.hint}</p>`:""}${s.render()}
+    <div class="nav">
+      <button type="button" class="btn" id="back" ${state.step===0?"disabled":""}>السابق</button>
+      <button type="button" class="btn primary" id="next">${state.step===total-1?"اعرض مساري":"التالي"}</button>
+    </div>`;
+  app.querySelectorAll("[data-key]").forEach(b=>b.addEventListener("click",()=>{
+    state[b.dataset.key]=Number(b.dataset.i); save(); render();
+  }));
+  app.querySelectorAll("[data-multi]").forEach(b=>b.addEventListener("click",()=>{
+    const k=b.dataset.multi, i=Number(b.dataset.i); let arr=state[k];
+    if (i===5) arr = arr.includes(5)?[]:[5];
+    else { arr = arr.filter(x=>x!==5); arr = arr.includes(i)?arr.filter(x=>x!==i):[...arr,i]; }
+    state[k]=arr; save(); render();
+  }));
+  if (s.bind) s.bind();
+  document.getElementById("back").onclick=()=>{state.step--;save();render()};
+  document.getElementById("next").onclick=()=>{ if(!s.valid()) return; state.step++; save(); render(); window.scrollTo({top:0,behavior:"smooth"}); };
+  refreshNav();
+}
+function refreshNav(){
+  const s = steps[state.step]; const n = document.getElementById("next");
+  if (s && n) n.disabled = !s.valid();
+  save();
+}
+
+const L = {
+  device:["كمبيوتر","جوال","الاثنين"],
+  tool:["ChatGPT","Gemini","Claude","غيرها","لا يستخدم شيئاً"],
+  subs:["Claude مدفوع","Gemini مدفوع","Claude مدفوع + Gemini مدفوع","مجاني فقط"],
+  freq:["أبداً","قليلاً","أسبوعياً","يومياً"],
+  tried:["سؤال عادي","كتابة نص","رفع ملف أو صورة","البحث في الإنترنت","Project/Gem/Skill","لا شيء"],
+};
+
+function computeLevel(){
+  const triedReal = state.tried.filter(i=>i!==5).length;
+  return (state.freq >= 2 && triedReal >= 3) ? "متوسط" : "مبتدئ";
+}
+function computeTrack(){
+  const claudePaid = state.subs === 0 || state.subs === 2;
+  const hasComputer = state.device !== 1;
+  return (claudePaid && hasComputer) ? "Claude" : "Gemini";
+}
+function marketText(){ return state.market === 3 ? state.marketCustom.trim() : MARKETS[state.market]; }
+
+function card(){
+  return `بطاقة البداية
+الاسم: ${state.name.trim()}
+العمل: ${state.work.trim().replace(/\s+/g," ")}
+الجهاز: ${L.device[state.device]} | الأداة المفضلة: ${L.tool[state.tool]}
+الاشتراكات: ${L.subs[state.subs]}
+الاستخدام: ${L.freq[state.freq]} | جرّب: ${state.tried.map(i=>L.tried[i]).join("، ")}
+المستوى المبدئي: ${computeLevel()} | المسار: ${computeTrack()}
+السوق: ${marketText()}
+الطلب التجريبي: ${state.prompt.trim() ? state.prompt.trim().replace(/\s+/g," ") : "(لم يكتب)"}`;
+}
+
+function geminiStarter(){
+  return `اقرأ هذا الملف واعمل به كمدرّب لي طوال هذه المحادثة، والتزم بكل قواعده:
+${FILES.gemini}
+
+${card()}`;
+}
+
+function renderResult(){
+  const track = computeTrack(), level = computeLevel();
+  const geminiPaid = state.subs === 1 || state.subs === 2;
+  let body = `<div class="result">
+    <h2>جاهز يا ${esc(state.name.trim())} 👋</h2>
+    <div><span class="pill">المستوى: ${level}</span><span class="pill">المسار: ${track}</span><span class="pill">السوق: ${esc(marketText())}</span></div>`;
+
+  if (track === "Gemini") {
+    body += `
+    <p>بتتعلم على <b>Gemini</b>${geminiPaid ? " (اشتراكك المدفوع يعطيك حدود استخدام أعلى)" : " بالحساب المجاني"}. المدرّب نفسه يشتغل داخل Gemini.</p>
+    <ol class="steps">
+      <li>افتح <a href="https://gemini.google.com" target="_blank" rel="noopener">gemini.google.com</a> وسجّل دخولك بحساب Google، وافتح <b>محادثة جديدة</b>.</li>
+      <li>انسخ رسالة البداية والصقها في المحادثة، وأرسلها:
+        <pre id="starter">${esc(geminiStarter())}</pre>
+        <div class="row"><button class="btn primary" data-copy="starter">نسخ رسالة البداية</button><span class="copied hidden" id="c-starter">تم النسخ ✓</span></div>
+      </li>
+      <li>إذا قال Gemini إنه لا يستطيع فتح الرابط، استخدم هذا الزر بدلاً منه (ينسخ المدرّب كاملاً مع بطاقتك)، والصقه في محادثة جديدة:
+        <div class="row"><button class="btn" id="copyFull">نسخ المدرّب كاملاً</button><span class="copied hidden" id="c-full">تم النسخ ✓</span></div>
+      </li>
+      <li>احتفظ بهذه المحادثة: هي محادثة المدرّب. التطبيق سيكون في محادثات أخرى، والمدرّب يعلّمك كيف.</li>
+    </ol>
+    ${geminiPaid ? "" : `<div class="note">Gemini المجاني فيه بحث في الإنترنت، لكن عدد الرسائل اليومي محدود. إذا وصلت الحد، كمّل ثاني يوم بلصق "بطاقة التقدم" اللي يعطيك إياها المدرّب.</div>`}`;
+  } else {
+    body += `
+    <p>عندك <b>Claude مدفوع</b>، فبتستخدم مزاياه الكاملة: إضافة التسويق في تطبيق Claude للكمبيوتر، والبحث، وClaude in Chrome.</p>
+    <ol class="steps">
+      <li>افتح <a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a> ← <b>Projects</b> ← <b>Create project</b>، وسمّه "مدرّب التسويق".</li>
+      <li>في خانة <b>Instructions</b> الصق التعليمات:
+        <div class="row"><button class="btn primary" id="copyInstr">نسخ التعليمات</button><span class="copied hidden" id="c-instr">تم النسخ ✓</span></div>
+      </li>
+      <li>أضف ملفات المعرفة الثلاثة، بإحدى طريقتين:
+        <br>أ) <b>Add repository</b> ← اختر <a href="${REPO}" target="_blank" rel="noopener">ai-marketing-tutor</a> ← حدد مجلد <code>tutor/knowledge</code> فقط (يتحدث تلقائياً بزر المزامنة).
+        <br>ب) أو نزّلها وارفعها: <a href="${FILES.milestones}" download>milestones.md</a> · <a href="${FILES.videos}" download>videos.md</a> · <a href="${FILES.context}" download>company-context.md</a>
+      </li>
+      <li>افتح محادثة جديدة داخل الـ Project، والصق بطاقة البداية:
+        <pre id="cardbox">${esc(card())}</pre>
+        <div class="row"><button class="btn primary" data-copy="cardbox">نسخ بطاقة البداية</button><span class="copied hidden" id="c-cardbox">تم النسخ ✓</span></div>
+      </li>
+    </ol>
+    <div class="note ok">إذا ما قدرت تسوي Project، كمّل على مسار Gemini المجاني: <button class="btn" id="toGemini">انقلني لمسار Gemini</button></div>`;
+  }
+  body += `
+    <div class="note">لا تكتب أي بيانات حقيقية لعملاء الشركة أو أسعارها في أي محادثة. استخدم بيانات تجريبية.</div>
+    <div class="nav"><button class="btn" id="restart">ابدأ من جديد</button><button class="btn" id="edit">عدّل إجاباتي</button></div>
+  </div>`;
+  app.innerHTML = body;
+
+  app.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{
+    copy(document.getElementById(b.dataset.copy).textContent, "c-"+b.dataset.copy);
+  }));
+  on("copyFull","click",()=>fetchCopy(FILES.gemini, t=>t+"\n\n---\n\n"+card(), "c-full"));
+  on("copyInstr","click",()=>fetchCopy(FILES.instructions, t=>t, "c-instr"));
+  on("toGemini","click",()=>{state.device=0; state.subs=3; save(); render();});
+  on("restart","click",()=>{ Object.assign(state,{step:0,name:"",work:"",device:null,tool:null,subs:null,freq:null,tried:[],prompt:"",market:null,marketCustom:""}); save(); render(); });
+  on("edit","click",()=>{state.step=0; save(); render();});
+}
+
+async function copy(text, flagId){
+  try { await navigator.clipboard.writeText(text); }
+  catch (e) {
+    const ta=document.createElement("textarea"); ta.value=text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch (e2) {}
+    ta.remove();
+  }
+  const f=document.getElementById(flagId); if(f){f.classList.remove("hidden"); setTimeout(()=>f.classList.add("hidden"),2500);}
+}
+async function fetchCopy(url, transform, flagId){
+  const f=document.getElementById(flagId);
+  try {
+    const r = await fetch(url, {cache:"no-store"}); if(!r.ok) throw new Error(r.status);
+    await copy(transform(await r.text()), flagId);
+  } catch (e) {
+    if (f){ f.textContent="تعذر التحميل، افتح الرابط وانسخ يدوياً"; f.classList.remove("hidden"); }
+    window.open(url, "_blank", "noopener");
+  }
+}
+
+render();
+</script>
+</body>
+</html>

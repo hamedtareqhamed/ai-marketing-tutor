@@ -2,58 +2,33 @@
 
 مدرّب ذكي (بدل دورة مسجّلة) يعلّم موظفي الشركة — غير التقنيين — كيف:
 1. يخلّون Gemini وClaude يبحثون في الإنترنت بمصادر، ويتأكدون منها.
-2. يستخدمون إضافة التسويق في Claude (أو مهارات التسويق Skills في Gemini، بنفس أسماء الأوامر) لتسويق خدمة **باصات نقل موظفي الشركات**.
+2. يستخدمون إضافة التسويق في Claude، أو مهارات التسويق في Gemini (بنفس أسماء الأوامر)، لتسويق خدمة **باصات نقل موظفي الشركات**.
 
 المدرّب **ما ينفّذ الشغل أبداً**: يعطي مهام، ويراجع، ويلمّح، ولا ينتقل المتعلم لمحطة قبل ما يرسل **لقطة شاشة** من نتيجته.
 
-> **تنبيه (ديسمبر 2026):** Google ألغت Gemini Gems واستبدلتها بـ **Skills** (الحسابات الشخصية: الـ Gems للقراءة فقط من 17 نوفمبر، وتُحذف 17 ديسمبر 2026). ومشاركة الـ Skills بين الحسابات **غير متاحة بعد**، فكل موظف يرفع المهارات لحسابه.
+## كيف يبدأ الموظف (مجاني بالكامل)
 
-## الطريقة المجانية (الموصى بها — بدون أي اشتراك)
-
-1. الموظف يفتح **gemini.google.com** بحساب Google المجاني.
-2. يرفق الملف `starter/marketing-tutor.md` (زر + ← رفع ملف) ويكتب:
-   **"أنت المدرّب الموصوف في هذا الملف. اتبع تعليماته بالكامل. ابدأ."**
-3. يكمل كل البرنامج في نفس المحادثة. إذا بدأ محادثة جديدة: يرفق الملف مرة ثانية ويلصق بطاقة التقدم.
-
-مهارات التسويق (`gemini-skills/`) مجانية في Gemini، والموظف يرفعها في المحطة M3.
-(نفس الملف يشتغل أيضاً في Claude المجاني أو ChatGPT المجاني.)
+1. يفتح **صفحة البداية**: https://hamedtareqhamed.github.io/ai-marketing-tutor/
+2. يجاوب 7 أسئلة (بدون حساب). الصفحة تحدد مستواه ومساره وتعطيه **بطاقة البداية**.
+3. حسب مساره:
+   - **Gemini (الافتراضي، مجاني):** يفتح محادثة Gemini جديدة ويلصق رسالة البداية (رابط المدرّب + بطاقته). المدرّب يعلّمه لاحقاً كيف يفتح مهارات التسويق من ريبو [gemini-marketing-skills](https://github.com/hamedtareqhamed/gemini-marketing-skills).
+   - **Claude (لمن عنده Claude مدفوع وكمبيوتر):** ينشئ Claude Project بالتعليمات وملفات المعرفة، ويلصق بطاقته. ويستخدم إضافة التسويق الأصلية وClaude in Chrome.
 
 ## الملفات
 
-| الملف | وش هو | وين يروح |
-|---|---|---|
-| `tutor/tutor-instructions.md` | عقل المدرّب: القواعد، أسئلة التعارف، التحقق، التلميحات | خانة **Instructions** في Claude Project |
-| `tutor/knowledge/milestones.md` | المحطات السبع (M0–M6) ومهامها ودليل كل مهمة | ملف معرفة في الـ Project |
-| `tutor/knowledge/videos.md` | 14 فيديو عربي مساعد مربوطة بالمحطات | ملف معرفة في الـ Project |
-| `tutor/knowledge/company-context.md` | وصف الشركة وأسواق التدريب | ملف معرفة — **عدّل الحقول بين [أقواس] أولاً** |
-| `gemini-skills/` | **8 مجلدات جاهزة للرفع في Gemini**: 7 مهارات تسويق + `marketing-tutor` (المدرّب) | Gemini ← Customize ← Skills |
-| `source-skills/` | ملفات إضافة التسويق الأصلية من Anthropic (Apache-2.0) | مصدر لبناء `gemini-skills/` |
-| `tools/build_gemini_skills.py` | يعيد بناء `gemini-skills/` بعد أي تعديل على `tutor/` | للمسؤول |
+| الملف | وش هو |
+|---|---|
+| `docs/index.html` | صفحة البداية (GitHub Pages) |
+| `tutor/tutor-instructions.md` | تعليمات المدرّب (خانة Instructions في Claude Project) |
+| `tutor/knowledge/` | المحطات، والفيديوهات العربية، ووصف الشركة — **عدّل الحقول بين [أقواس] في `company-context.md`** |
+| `gemini/tutor-gemini.md` | المدرّب كاملاً في ملف واحد لـ Gemini (يُبنى تلقائياً) |
+| `gemini-skills/` | مهارات التسويق السبع لـ Gemini (يُبنى تلقائياً وينشر كريبو `gemini-marketing-skills`) |
+| `source-skills/` | ملفات إضافة التسويق الأصلية من Anthropic (Apache-2.0) |
+| `tools/build_gemini_skills.py` | يعيد بناء ملفات Gemini بعد أي تعديل: `python3 -I tools/build_gemini_skills.py` |
 
-## التشغيل
+> الريبو عام: لا تضع أي معلومة سرية في أي ملف.
 
-### 1. التجهيز (المسؤول، مرة واحدة)
-1. عدّل `tutor/knowledge/company-context.md`.
-2. أعد بناء مجلدات Gemini: `python3 -I tools/build_gemini_skills.py`
-3. ضع مجلد `gemini-skills/` في مكان يوصله الموظفين (مثل مجلد Google Drive مشترك).
-
-### 2. المدرّب في Claude (موصى به لكل الموظفين — يشتغل حتى في Claude المجاني، بحد 5 Projects)
-Claude ← Projects ← Create project ← الصق محتوى `tutor-instructions.md` في Instructions ← ارفع ملفات `tutor/knowledge/` الثلاثة.
-إذا عندكم Claude Team شاركه مع الفريق؛ وإلا كل موظف ينشئه عنده بنفس الملفات.
-
-### 3. المدرّب في Gemini (بديل لمن يفضّل Gemini)
-gemini.google.com ← Customize ← Skills ← **Upload files and folders** ← اختر مجلد `gemini-skills/marketing-tutor`.
-يبدأه الموظف بكتابة `/marketing-tutor ابدأ` (أو `@` حسب ما يظهر له).
-
-### 4. مهارات التسويق في Gemini (لمسار Gemini — الموظف يسويها بنفسه في المحطة M3)
-نفس الطريقة: ارفع كل مجلد من مجلدات `gemini-skills/` السبعة لوحده (`competitive-brief`، `campaign-plan`، `draft-content`، `brand-review`، `email-sequence`، `seo-audit`، `performance-report`).
-- الرفع متاح من **متصفح الكمبيوتر أو تطبيق Mac** فقط.
-- اسم المجلد لازم يطابق اسم المهارة (جاهز كذا، لا تغيّره).
-- المهارات حالياً لا تعمل مع Deep Research وCanvas؛ المدرّب يعرف هذا ويوجّه الموظف.
-
-> لا تضع أي معلومة سرية في التعليمات أو الملفات: من يستلم Project أو مهارة قد يرى محتواها.
-
-## المحطات باختصار
+## المحطات
 
 M0 التجهيز ← M1 بحث Gemini وDeep Research ← M2 بحث Claude وClaude in Chrome ← M3 أداة التسويق وسياق الهوية وتحليل المنافسين ← M4 خطة الحملة والمحتوى ← M5 أمر حسب الدور ومراجعة الهوية ← M6 مشروع ختامي وملخص إنجاز للمدير.
 

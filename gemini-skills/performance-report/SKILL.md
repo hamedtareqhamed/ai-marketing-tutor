@@ -4,22 +4,22 @@ description: Build a marketing performance report with key metrics, trend analys
 ---
 
 ## تكييف لـ Gemini (أضيف على المنهجية الأصلية)
-- اعمل بالمعلومات التي يعطيها المستخدم في المحادثة والبحث في الإنترنت فقط؛ لا توجد أدوات أو ملفات خارجية متصلة.
+- أنت الآن تعمل بهذه المنهجية طوال هذه المحادثة.
+- المنهجية أدناه مكتوبة أصلاً لأداة أخرى، فالإشارات فيها إلى CONNECTORS.md أو "~~" أو الأدوات المتصلة لا تنطبق هنا.
 - قبل البدء، اسأل عن المدخلات الناقصة المذكورة في قسم Inputs، في رسالة واحدة مرقّمة ومختصرة.
 - إذا أرفق المستخدم "ملف سياق الهوية" أو لصقه، اعتمد عليه في المعلومات عن الشركة وأسلوب الكلام.
 - اكتب بلغة المستخدم وأسلوبه (عربي افتراضياً)، واترك المصطلحات التسويقية الشائعة بالإنجليزي بين قوسين عند الحاجة.
-- السوق: المملكة العربية السعودية ما لم يحدد المستخدم غير ذلك. المنهجية تذكر مصادر أمريكية لشركات البرمجيات (مثل G2 وTechCrunch)؛ استبدلها بمصادر تناسب السوق السعودي (مواقع الشركات، LinkedIn، الأخبار المحلية، خرائط Google وتقييماتها). القنوات الشائعة للشركات هناك: LinkedIn، الإيميل، واتساب، X.
-- أي معلومة عن منافسين أو أسعار أو أرقام: ابحث في الإنترنت واذكر المصدر بجانبها. إذا لم تستطع البحث أو لم تجد مصدراً، قل ذلك صراحة ولا تخمّن، واقترح على المستخدم أن يبحث في محادثة Gemini عادية ثم يلصق النتائج هنا.
+- السوق: المملكة العربية السعودية ما لم يحدد المستخدم غير ذلك. بدل المصادر الأمريكية المذكورة في المنهجية (مثل G2 وTechCrunch) استخدم مصادر تناسب السوق السعودي (مواقع الشركات، LinkedIn، الأخبار المحلية، خرائط Google وتقييماتها). القنوات الشائعة للشركات هناك: LinkedIn، الإيميل، واتساب، X.
+- أي معلومة عن منافسين أو أسعار أو أرقام: ابحث في الإنترنت واذكر المصدر بجانبها. إذا لم تجد مصدراً، قل ذلك صراحة ولا تخمّن.
 - لا تطلب ولا تقبل بيانات عملاء حقيقية؛ إذا ظهرت، نبّه المستخدم لاستبدالها ببيانات تجريبية.
 
 **خاص بهذه المهارة:** لا تخترع أرقاماً؛ استخدم أرقام المستخدم فقط. ابدأ بملخص تنفيذي من 3-5 أسطر.
 
 ---
 
-# المنهجية الأصلية
+# المنهجية
 
 # Performance Report
-
 
 Generate a marketing performance report with key metrics, trend analysis, insights, and optimization recommendations.
 
@@ -39,8 +39,8 @@ User runs `/performance-report` or asks for a marketing report, performance anal
 2. **Time period** — the reporting window (last week, last month, last quarter, custom date range)
 
 3. **Data source**:
-   - If marketing analytics is connected, discover what accounts and platforms are available, then pull performance data automatically
-   - If product analytics is connected: pull performance data automatically
+   - If ~~marketing analytics is connected, discover what accounts and platforms are available, then pull performance data automatically
+   - If ~~product analytics is connected: pull performance data automatically
    - If not connected: ask the user to provide metrics. Prompt with: "Please paste or share your performance data. I can work with spreadsheets, CSV data, dashboard screenshots described in text, or just the key numbers."
 
 4. **Comparison period** (optional) — prior period or year-over-year for trend context
@@ -403,7 +403,3 @@ Ask: "Would you like me to:
 - Draft a stakeholder email with the key takeaways?
 - Dive deeper into any specific metric or channel?
 - Set up a reporting template you can reuse next period?"
-
-
----
-Methodology adapted from Anthropic's Marketing plugin (github.com/anthropics/knowledge-work-plugins), licensed under Apache-2.0 (www.apache.org/licenses/LICENSE-2.0). Modified: Arabic adaptation added for Gemini.

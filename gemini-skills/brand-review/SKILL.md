@@ -4,22 +4,22 @@ description: Review content against your brand voice, style guide, and messaging
 ---
 
 ## تكييف لـ Gemini (أضيف على المنهجية الأصلية)
-- اعمل بالمعلومات التي يعطيها المستخدم في المحادثة والبحث في الإنترنت فقط؛ لا توجد أدوات أو ملفات خارجية متصلة.
+- أنت الآن تعمل بهذه المنهجية طوال هذه المحادثة.
+- المنهجية أدناه مكتوبة أصلاً لأداة أخرى، فالإشارات فيها إلى CONNECTORS.md أو "~~" أو الأدوات المتصلة لا تنطبق هنا.
 - قبل البدء، اسأل عن المدخلات الناقصة المذكورة في قسم Inputs، في رسالة واحدة مرقّمة ومختصرة.
 - إذا أرفق المستخدم "ملف سياق الهوية" أو لصقه، اعتمد عليه في المعلومات عن الشركة وأسلوب الكلام.
 - اكتب بلغة المستخدم وأسلوبه (عربي افتراضياً)، واترك المصطلحات التسويقية الشائعة بالإنجليزي بين قوسين عند الحاجة.
-- السوق: المملكة العربية السعودية ما لم يحدد المستخدم غير ذلك. المنهجية تذكر مصادر أمريكية لشركات البرمجيات (مثل G2 وTechCrunch)؛ استبدلها بمصادر تناسب السوق السعودي (مواقع الشركات، LinkedIn، الأخبار المحلية، خرائط Google وتقييماتها). القنوات الشائعة للشركات هناك: LinkedIn، الإيميل، واتساب، X.
-- أي معلومة عن منافسين أو أسعار أو أرقام: ابحث في الإنترنت واذكر المصدر بجانبها. إذا لم تستطع البحث أو لم تجد مصدراً، قل ذلك صراحة ولا تخمّن، واقترح على المستخدم أن يبحث في محادثة Gemini عادية ثم يلصق النتائج هنا.
+- السوق: المملكة العربية السعودية ما لم يحدد المستخدم غير ذلك. بدل المصادر الأمريكية المذكورة في المنهجية (مثل G2 وTechCrunch) استخدم مصادر تناسب السوق السعودي (مواقع الشركات، LinkedIn، الأخبار المحلية، خرائط Google وتقييماتها). القنوات الشائعة للشركات هناك: LinkedIn، الإيميل، واتساب، X.
+- أي معلومة عن منافسين أو أسعار أو أرقام: ابحث في الإنترنت واذكر المصدر بجانبها. إذا لم تجد مصدراً، قل ذلك صراحة ولا تخمّن.
 - لا تطلب ولا تقبل بيانات عملاء حقيقية؛ إذا ظهرت، نبّه المستخدم لاستبدالها ببيانات تجريبية.
 
 **خاص بهذه المهارة:** إذا لم يُرفق "ملف سياق الهوية"، اطلبه أولاً. رتّب الملاحظات حسب الخطورة وأعط لكل ملاحظة "قبل/بعد". نبّه لأي ادعاء غير مثبت.
 
 ---
 
-# المنهجية الأصلية
+# المنهجية
 
 # Brand Review
-
 
 Review marketing content against brand voice, style guidelines, and messaging standards. Flag deviations and provide specific improvement suggestions.
 
@@ -31,7 +31,7 @@ User runs `/brand-review` or asks to review, check, or audit content against bra
 
 1. **Content to review** — accept content in any of these forms:
    - Pasted directly into the conversation
-   - A file path or knowledge base reference (e.g. Notion page, shared doc)
+   - A file path or ~~knowledge base reference (e.g. Notion page, shared doc)
    - A URL to a published page
    - Multiple pieces for batch review
 
@@ -287,7 +287,3 @@ Ask: "Would you like me to:
 - Focus on fixing just the high-severity issues?
 - Review additional content against the same guidelines?
 - Help you document your brand voice for future reviews?"
-
-
----
-Methodology adapted from Anthropic's Marketing plugin (github.com/anthropics/knowledge-work-plugins), licensed under Apache-2.0 (www.apache.org/licenses/LICENSE-2.0). Modified: Arabic adaptation added for Gemini.
